@@ -1,0 +1,15 @@
+# SQL Server 2022 (Developer Edition) fuer die lokale Entwicklung
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"                         # Lizenz der Developer Edition akzeptieren
+      MSSQL_PID: "Developer"                   # kostenlose Edition fuer Entwicklung und Tests
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD}  # kommt aus der Datei .env
+    ports:
+      - "1433:1433"                            # Standard-Port von SQL Server
+    volumes:
+      - rechnungsarchiv_sqldata:/var/opt/mssql # Daten bleiben beim Neustart erhalten
+
+volumes:
+  rechnungsarchiv_sqldata:
