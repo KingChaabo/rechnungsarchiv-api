@@ -27,4 +27,24 @@ public class KundenService(ArchivDbContext db)
         await db.SaveChangesAsync();   // jetzt wirklich INSERT in die Datenbank
         return new KundeAntwort(kunde.Id, kunde.Name, kunde.Stadt);
     }
+
+    // Offene Betraege pro Kunde. Entspricht in SQL:
+    //   SELECT k.Id, k.Name, COUNT(*), SUM(r.Betrag)
+    //   FROM Rechnungen r JOIN Kunden k ON r.KundeId = k.Id
+    //   WHERE r.Bezahlt = 0
+    //   GROUP BY k.Id, k.Name
+    //   HAVING SUM(r.Betrag) >= @mindestens
+    //   ORDER BY SUM(r.Betrag) DESC
+    public async Task<List<OffenerBetrag>> OffeneBetraegeAsync(decimal mindestens) =>
+        await db.Rechnungen
+            .Where(r => !r.Bezahlt)                                   // WHERE
+            .GroupBy(r => new { r.KundeId, r.Kunde!.Name })           // GROUP BY
+            .Where(gruppe => gruppe.Sum(r => r.Betrag) >= mindestens) // HAVING
+            .OrderByDescending(gruppe => gruppe.Sum(r => r.Betrag))   // ORDER BY ... DESC
+            .Select(gruppe => new OffenerBetrag(                      // SELECT
+                gruppe.Key.KundeId,
+                gruppe.Key.Name,
+                gruppe.Count(),                                       // COUNT(*)
+                gruppe.Sum(r => r.Betrag)))                           // SUM(Betrag)
+            .ToListAsync();
 }

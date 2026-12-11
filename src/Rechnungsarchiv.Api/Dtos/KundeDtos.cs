@@ -12,3 +12,6 @@ public record KundeAnlegen(
 
 // Was die API ueber einen Kunden zurueckgibt
 public record KundeAntwort(int Id, string Name, string? Stadt);
+
+// Auswertung: wie viel ein Kunde noch offen hat (Ergebnis von GROUP BY)
+public record OffenerBetrag(int KundeId, string Name, int AnzahlOffen, decimal SummeOffen);

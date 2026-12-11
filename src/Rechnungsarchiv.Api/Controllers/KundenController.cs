@@ -29,4 +29,9 @@ public class KundenController(KundenService kunden) : ControllerBase
         var kunde = await kunden.AnlegenAsync(eingabe);
         return CreatedAtAction(nameof(Einer), new { id = kunde.Id }, kunde);   // 201 + Adresse
     }
+
+    // GET /api/kunden/offene-betraege?mindestens=100
+    [HttpGet("offene-betraege")]
+    public async Task<List<OffenerBetrag>> OffeneBetraege(decimal mindestens = 0) =>
+        await kunden.OffeneBetraegeAsync(mindestens);
 }

@@ -21,3 +21,6 @@ GET {{Basis}}/api/rechnungen?bezahlt=false
 
 ### Rechnung 1 als bezahlt markieren
 POST {{Basis}}/api/rechnungen/1/bezahlt
+
+### Offene Betraege pro Kunde (nur ab 100 Euro)
+GET {{Basis}}/api/kunden/offene-betraege?mindestens=100
