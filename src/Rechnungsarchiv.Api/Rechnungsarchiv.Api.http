@@ -1,6 +1,23 @@
-@Rechnungsarchiv.Api_HostAddress = http://localhost:5048
+# Testanfragen: in Rider auf den gruenen Pfeil neben einer Anfrage klicken.
+@Basis = http://localhost:5048
 
-GET {{Rechnungsarchiv.Api_HostAddress}}/weatherforecast/
-Accept: application/json
+### Alle Kunden
+GET {{Basis}}/api/kunden
 
-###
+### Kunde anlegen
+POST {{Basis}}/api/kunden
+Content-Type: application/json
+
+{ "name": "Becker GmbH", "stadt": "Saarbruecken" }
+
+### Rechnung anlegen
+POST {{Basis}}/api/rechnungen
+Content-Type: application/json
+
+{ "nummer": "RE-2026-010", "betrag": 250.00, "datum": "2026-12-11", "kundeId": 1 }
+
+### Offene Rechnungen
+GET {{Basis}}/api/rechnungen?bezahlt=false
+
+### Rechnung 1 als bezahlt markieren
+POST {{Basis}}/api/rechnungen/1/bezahlt
