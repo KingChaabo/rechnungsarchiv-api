@@ -24,3 +24,6 @@ POST {{Basis}}/api/rechnungen/1/bezahlt
 
 ### Offene Betraege pro Kunde (nur ab 100 Euro)
 GET {{Basis}}/api/kunden/offene-betraege?mindestens=100
+
+### Offene Betraege pro Kunde (nur ab 100 Euro)
+GET {{Basis}}/api/rechnungen/offen-pro-kunde?mindestens=100

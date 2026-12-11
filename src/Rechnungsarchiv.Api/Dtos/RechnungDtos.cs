@@ -12,3 +12,6 @@ public record RechnungAnlegen(
 // Was die API ueber eine Rechnung zurueckgibt
 public record RechnungAntwort(
     int Id, string Nummer, decimal Betrag, DateOnly Datum, bool Bezahlt, int KundeId, string KundeName);
+
+// Auswertung: wie viel ein Kunde noch offen hat
+public record OffenerBetragProKunde(int KundeId, string KundeName, int AnzahlOffen, decimal SummeOffen);

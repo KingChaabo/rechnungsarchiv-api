@@ -13,6 +13,11 @@ public class RechnungenController(RechnungenService rechnungen) : ControllerBase
     public async Task<List<RechnungAntwort>> Alle(bool? bezahlt, int? kundeId) =>
         await rechnungen.AlleAsync(bezahlt, kundeId);
 
+    // GET /api/rechnungen/offen-pro-kunde?mindestens=100
+    [HttpGet("offen-pro-kunde")]
+    public async Task<List<OffenerBetragProKunde>> OffenProKunde(decimal mindestens = 0) =>
+        await rechnungen.OffenProKundeAsync(mindestens);
+
     // GET /api/rechnungen/5
     [HttpGet("{id:int}")]
     public async Task<ActionResult<RechnungAntwort>> Eine(int id)
