@@ -29,3 +29,6 @@ app.UseAuthorization();
 app.MapControllers();
 
 app.Run();
+
+// Damit die Tests die Anwendung starten koennen (WebApplicationFactory<Program>)
+public partial class Program;
