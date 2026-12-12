@@ -1,0 +1,27 @@
+# Pipeline: Bei jedem Push und Pull Request wird gebaut und getestet.
+# Die Tests starten selbst einen SQL Server in Docker (Testcontainers),
+# auf den GitHub-Rechnern (ubuntu-latest) ist Docker schon vorhanden.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  bauen-und-testen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Abhaengigkeiten laden
+        run: dotnet restore
+
+      - name: Bauen
+        run: dotnet build --no-restore -c Release
+
+      - name: Testen
+        run: dotnet test --no-build -c Release --logger "console;verbosity=normal"
